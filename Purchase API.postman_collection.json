@@ -1,0 +1,172 @@
+{
+	"info": {
+		"_postman_id": "6b44b1c4-3393-40ca-bb81-eb3ffccc9e9b",
+		"name": "Purchase API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49063382",
+		"_collection_link": "https://duytranlinh0-9816367.postman.co/workspace/Sapo-Mock-POS~989d4afb-15c3-4e8c-8731-cf96900be80c/collection/49063382-6b44b1c4-3393-40ca-bb81-eb3ffccc9e9b?action=share&source=collection_link&creator=49063382"
+	},
+	"item": [
+		{
+			"name": "Get all purchases",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}?keyword=&customerId=&userId=&minTotal=1000000&maxTotal=1500000&minDiscount=&maxDiscount=&startDate=&endDate=&productId=&page=0&size=10&sortBy=createdAt&sortDir=desc",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "keyword",
+							"value": ""
+						},
+						{
+							"key": "customerId",
+							"value": ""
+						},
+						{
+							"key": "userId",
+							"value": ""
+						},
+						{
+							"key": "minTotal",
+							"value": "1000000"
+						},
+						{
+							"key": "maxTotal",
+							"value": "1500000"
+						},
+						{
+							"key": "minDiscount",
+							"value": ""
+						},
+						{
+							"key": "maxDiscount",
+							"value": ""
+						},
+						{
+							"key": "startDate",
+							"value": ""
+						},
+						{
+							"key": "endDate",
+							"value": ""
+						},
+						{
+							"key": "productId",
+							"value": ""
+						},
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						},
+						{
+							"key": "sortBy",
+							"value": "createdAt"
+						},
+						{
+							"key": "sortDir",
+							"value": "desc"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get purchase by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create purchase",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"customerId\": 1,\n  \"userId\": 2,\n  \"totalAmount\": 1500000,\n  \"discountAmount\": 100000,\n  \"note\": \"Khach thanh toan tien mat\",\n  \"purchaseItems\": [\n    {\n      \"productId\": 3,\n      \"quantity\": 2\n    },\n    {\n      \"productId\": 5,\n      \"quantity\": 1\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "{{baseUrl}}",
+					"host": [
+						"{{baseUrl}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": ""
+		},
+		{
+			"key": "token",
+			"value": ""
+		}
+	]
+}

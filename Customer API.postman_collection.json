@@ -1,0 +1,228 @@
+{
+	"info": {
+		"_postman_id": "948d8021-8015-488a-9cca-7b9b75534822",
+		"name": "Customer API",
+		"description": "Đăng nhập trước rồi lấy JWT, vào phần Variables và paste vào biến token.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49063382",
+		"_collection_link": "https://duytranlinh0-9816367.postman.co/workspace/Sapo-Mock-POS~989d4afb-15c3-4e8c-8731-cf96900be80c/collection/49063382-948d8021-8015-488a-9cca-7b9b75534822?action=share&source=collection_link&creator=49063382"
+	},
+	"item": [
+		{
+			"name": "Get all customers",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}?keyword=&page=0&size=10&startDate=&endDate=&minAmount=&maxAmount=&sortBy=lastPurchaseDate&sortDir=desc&gender=",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
+						{
+							"key": "keyword",
+							"value": ""
+						},
+						{
+							"key": "page",
+							"value": "0"
+						},
+						{
+							"key": "size",
+							"value": "10"
+						},
+						{
+							"key": "startDate",
+							"value": ""
+						},
+						{
+							"key": "endDate",
+							"value": ""
+						},
+						{
+							"key": "minAmount",
+							"value": ""
+						},
+						{
+							"key": "maxAmount",
+							"value": ""
+						},
+						{
+							"key": "sortBy",
+							"value": "lastPurchaseDate"
+						},
+						{
+							"key": "sortDir",
+							"value": "desc"
+						},
+						{
+							"key": "gender",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get customer by ID",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					}
+				],
+				"url": {
+					"raw": "{{baseUrl}}/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create customer",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "name",
+							"value": "Nguyen Van B",
+							"type": "text"
+						},
+						{
+							"key": "phoneNum",
+							"value": "0987654321",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "MALE",
+							"type": "text"
+						},
+						{
+							"key": "note",
+							"value": "Khách mới",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}",
+					"host": [
+						"{{baseUrl}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update customer",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{token}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "name",
+							"value": "Nguyen Van A Updated",
+							"type": "text"
+						},
+						{
+							"key": "phoneNum",
+							"value": "0901234567",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "FEMALE",
+							"type": "text"
+						},
+						{
+							"key": "note",
+							"value": "Đã cập nhật thông tin",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseUrl}}/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "token",
+			"value": "PUT_YOUR_JWT_TOKEN_HERE"
+		}
+	]
+}
