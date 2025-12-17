@@ -99,41 +99,34 @@
 					{
 						"key": "Authorization",
 						"value": "Bearer {{token}}"
-					},
-					{
-						"key": "Content-Type",
-						"value": "application/x-www-form-urlencoded"
 					}
 				],
 				"body": {
 					"mode": "urlencoded",
-					"urlencoded": [
+					"urlencoded": []
+				},
+				"url": {
+					"raw": "{{baseUrl}}?name=Nguyen Van B&phoneNum=0987654321&gender=MALE&note=Khách mới",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"query": [
 						{
 							"key": "name",
-							"value": "Nguyen Van B",
-							"type": "text"
+							"value": "Nguyen Van B"
 						},
 						{
 							"key": "phoneNum",
-							"value": "0987654321",
-							"type": "text"
+							"value": "0987654321"
 						},
 						{
 							"key": "gender",
-							"value": "MALE",
-							"type": "text"
+							"value": "MALE"
 						},
 						{
 							"key": "note",
-							"value": "Khách mới",
-							"type": "text"
+							"value": "Khách mới"
 						}
-					]
-				},
-				"url": {
-					"raw": "{{baseUrl}}",
-					"host": [
-						"{{baseUrl}}"
 					]
 				}
 			},
@@ -147,44 +140,37 @@
 					{
 						"key": "Authorization",
 						"value": "Bearer {{token}}"
-					},
-					{
-						"key": "Content-Type",
-						"value": "application/x-www-form-urlencoded"
 					}
 				],
 				"body": {
 					"mode": "urlencoded",
-					"urlencoded": [
-						{
-							"key": "name",
-							"value": "Nguyen Van A Updated",
-							"type": "text"
-						},
-						{
-							"key": "phoneNum",
-							"value": "0901234567",
-							"type": "text"
-						},
-						{
-							"key": "gender",
-							"value": "FEMALE",
-							"type": "text"
-						},
-						{
-							"key": "note",
-							"value": "Đã cập nhật thông tin",
-							"type": "text"
-						}
-					]
+					"urlencoded": []
 				},
 				"url": {
-					"raw": "{{baseUrl}}/1",
+					"raw": "{{baseUrl}}/1?name=Nguyen Van A Updated&phoneNum=0901234567&gender=FEMALE&note=Đã cập nhật thông tin",
 					"host": [
 						"{{baseUrl}}"
 					],
 					"path": [
 						"1"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "Nguyen Van A Updated"
+						},
+						{
+							"key": "phoneNum",
+							"value": "0901234567"
+						},
+						{
+							"key": "gender",
+							"value": "FEMALE"
+						},
+						{
+							"key": "note",
+							"value": "Đã cập nhật thông tin"
+						}
 					]
 				}
 			},
