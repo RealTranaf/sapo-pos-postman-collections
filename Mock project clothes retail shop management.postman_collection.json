@@ -1,0 +1,496 @@
+{
+	"info": {
+		"_postman_id": "0ee82db3-710b-4994-8608-b59fa5d86128",
+		"name": "Mock project clothes retail shop management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46759106"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"TEST_SALES\",\n    \"password\": \"testsales\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"phuocngo160802@gmail.com\",\n    \"password\": \"Fuokqo1608*\",\n    \"fullName\": \"Ngo Dinh Phuoc\",\n    \"otp\": \"762942\",\n    \"role\": \"CASHIER\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "verify email",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"phuocngo160802@gmail.com\",\n    \"type\": \"REGISTER\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/verify-email",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"verify-email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "reset password",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"phuocngo160802@gmail.com\",\n    \"otp\": \"324257\",\n    \"newPassword\": \"admin123\"    \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/auth/reset-password",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/auth/log-out",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"auth",
+								"log-out"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "images",
+					"item": [
+						{
+							"name": "get image by id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products/1/images/18",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"1",
+										"images",
+										"18"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get images of a product",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products/3/images",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"3",
+										"images"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete image by id",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products/2/images/30",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"2",
+										"images",
+										"30"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create image",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "image",
+											"type": "file",
+											"src": []
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/products/3/images",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"3",
+										"images"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "variants",
+					"item": [
+						{
+							"name": "update variant",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Xanh 128gb\",\n    \"option1\": \"Xanh\",\n    \"option2\": \"128gb\",\n    \"position\": 1,\n    \"imageId\": 1\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/products/8/variants/6",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"8",
+										"variants",
+										"6"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get variant by id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products/8/variants/6",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"8",
+										"variants",
+										"6"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get all variants of a product",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/products/3/variants",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										"3",
+										"variants"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "create product",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "product",
+									"value": "{\n    \"name\": \"ai phon 17 po ro mac\",\n    \"createdByUserId\": 1,\n    \"summary\": \"siuuu\",\n    \"content\": \"siuuu\",\n    \"typeIds\": [1, 2],\n    \"brandId\": 1,\n    \"variants\": [\n        {\n            \"title\": \"Xanh 128gb\",\n            \"option1\": \"Xanh\",\n            \"option2\": \"128gb\",\n            \"position\": 1\n        }\n    ],\n    \"options\": [\n        {\n            \"name\": \"Mau sac\",\n            \"values\": [\n                { \n                    \"value\": \"Xanh\"\n                }\n            ]\n        },\n        {\n            \"name\": \"Dung luong\",\n            \"values\": [\n                { \n                    \"value\": \"128gb\"\n                }\n            ]\n        }\n    ]\n}",
+									"contentType": "application/json",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"contentType": "multipart/form-data",
+									"type": "file",
+									"src": "/home/phuocngo/Downloads/Logo_PTIT_University.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/products",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get or search products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products?page=0&limit=20&sortBy=id&order=asc",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "sortBy",
+									"value": "id"
+								},
+								{
+									"key": "order",
+									"value": "asc"
+								},
+								{
+									"key": "search",
+									"value": "12345",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get product by id",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products/8",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update product by id",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Iphone 12\",\n    \"summary\": \"dien thoai cho nguoi trung binh\",\n    \"content\": \"thich thi mua khong thich thi mua\",\n    \"brandId\": -1,\n    \"variants\": [\n        {\n            \"title\": \"Xanh 128gb\",\n            \"option1\": \"Xanh\",\n            \"option2\": \"128gb\",\n            \"position\": 1\n        }\n    ],\n    \"options\": [\n        {\n            \"name\": \"Mau sac\",\n            \"values\": [\n                { \n                    \"value\": \"Xanh\"\n                }\n            ]\n        },\n        {\n            \"name\": \"Dung luong\",\n            \"values\": [\n                { \n                    \"value\": \"128gb\"\n                }\n            ]\n        }\n    ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/products/8",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"8"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete product by id",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/products/7",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products",
+								"7"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJURVNUX1NBTEVTIiwiaWF0IjoxNzY1OTA0NTE0LCJleHAiOjE3NjU5OTA5MTR9.EDZW0rIb51HwnOAkUrKw3Czn1SMYu8OrkWuH5AxyfnE",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api"
+		}
+	]
+}
